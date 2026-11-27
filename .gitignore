@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+2_Project/node_modules/
+2_Project/server/node_modules/
+
+# Production builds
+dist/
+2_Project/dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+2_Project/server/.env
+2_Project/.env
+2_Project/.env.*
+
+# Local data & uploads (ephemeral demo data)
+2_Project/server/data/
+2_Project/data/
+server/data/
+data/
+
+# Logs & temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
