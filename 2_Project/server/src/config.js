@@ -23,6 +23,7 @@ export function loadConfig(env = process.env) {
       : !isProd && env.SEED_DEMO !== 'false' ? { email: 'owner@dawlx.test', password: 'ShopOwner123!', name: 'Shop owner', isDemo: true } : null,
     adminEmail: (env.ADMIN_EMAIL || 'admin@dawlx.test').toLowerCase(),
     adminPassword,
+    databaseUrl: env.DATABASE_URL || env.POSTGRES_URL || env.SUPABASE_DB_URL || '',
     mongoUri: env.MONGODB_URI || '',
     dataFile: env.DATA_FILE || 'data/leads.json',
     seedDemo: env.SEED_DEMO !== 'false',

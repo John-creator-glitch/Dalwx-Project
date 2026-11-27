@@ -3,6 +3,7 @@ import { loadConfig } from './config.js';
 import { createApp } from './app.js';
 import { createFileStore } from './store/fileStore.js';
 import { createMongoStore } from './store/mongoStore.js';
+import { createPgStore } from './store/pgStore.js';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { createCollections } from './lib/collections.js';
@@ -14,7 +15,11 @@ import { HttpError, notFound } from './errors.js';
 import { buildSeedLeads, buildSeedEvents, buildSeedContent } from './seed.js';
 
 const config = loadConfig();
-const store = config.mongoUri ? await createMongoStore(config.mongoUri) : createFileStore({ file: config.dataFile });
+const store = config.databaseUrl
+  ? await createPgStore(config.databaseUrl)
+  : config.mongoUri
+  ? await createMongoStore(config.mongoUri)
+  : createFileStore({ file: config.dataFile });
 
 if (config.seedDemo && (await store.count()) === 0) {
   await store.insertMany(buildSeedLeads());
@@ -25,7 +30,7 @@ if (config.seedDemo && (await store.countEvents()) === 0) await store.insertEven
 
 if (config.seedDemo && (await store.countContent()) === 0) await store.insertManyContent(buildSeedContent());
 
-const cols = createCollections(config);
+const cols = createCollections(config, { pgPool: store.pool });
 const users = createUserService(cols.collection('users'), config);
 await users.init({ seedDemo: config.seedDemo });
 const ctx = { config, ...cols, requireAuth: requireAuth(config), requireRole, HttpError, notFound, z };
