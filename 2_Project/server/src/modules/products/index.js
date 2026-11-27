@@ -38,18 +38,18 @@ const COLORS = {
   'Wool Overshirt': [['Slate', '#4b4f55'], ['Oat', '#d8cdb8']],
 };
 const seed = () => [
-  ['Heavyweight Hoodie', 'hoodies', 'Brushed-back cotton fleece, oversized fit.', 48, 120, '#2b3f7a', 'Denim indigo', SIZES, 10, true],
-  ['Zip Hoodie', 'hoodies', 'Full-zip fleece with a boxy cut and ribbed cuffs.', 52, 120, '#1c1c1f', 'Charcoal', SIZES, 11],
-  ['Everyday Tee', 'tees', 'Midweight cotton jersey, pre-washed.', 14, 300, '#e9ebf0', 'Off white', SIZES, 20],
-  ['Boxy Tee', 'tees', 'Dropped shoulder, heavier 220 gsm jersey.', 18, 300, '#1c1c1f', 'Washed black', SIZES, 21],
-  ['Straight Denim Jeans', 'jeans', '12 oz denim, straight leg.', 32, 150, '#3a5a9a', 'Mid wash', WAIST, 30],
-  ['Wide-Leg Jeans', 'jeans', 'Relaxed wide leg in rigid denim.', 36, 150, '#202b44', 'Raw indigo', WAIST, 31],
-  ['Suede Trucker Jacket', 'jackets', 'Soft suede, snap front, relaxed through the shoulder.', 189, 40, '#8a5230', 'Tobacco', SIZES, 40, true, '/media/editorial.jpg'],
-  ['Wool Overshirt', 'jackets', 'Heavy wool blend overshirt, one chest pocket.', 74, 60, '#4b4f55', 'Slate', SIZES, 41],
-  ['Rib Beanie', 'accessories', 'Fine rib knit, one size.', 9, 200, '#1c1c1f', 'Black', ['One size'], 50],
-  ['Canvas Tote', 'accessories', 'Heavy canvas tote, reinforced handles.', 11, 200, '#d8cfbf', 'Natural', ['One size'], 51],
-].map(([name, category, description, price, moq, colorHex, colorName, sizes, sortOrder, isFeatured, image]) => ({
-  name, slug: slugify(name), colors: (COLORS[name] ?? []).map(([n, hex]) => ({ name: n, hex })), category, description, tags: [category], images: image ? [image] : [], price, currency: 'USD', unit: 'piece', colorHex, colorName, sizes, sortOrder,
+  ['Heavyweight Hoodie', 'hoodies', 'Brushed-back cotton fleece, oversized fit.', 48, 120, '#2b3f7a', 'Denim indigo', SIZES, 10, true, ['https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1000&q=80', 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=1000&q=80']],
+  ['Zip Hoodie', 'hoodies', 'Full-zip fleece with a boxy cut and ribbed cuffs.', 52, 120, '#1c1c1f', 'Charcoal', SIZES, 11, false, ['https://images.unsplash.com/photo-1578768079052-aa76e520036c?auto=format&fit=crop&w=1000&q=80', 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1000&q=80']],
+  ['Everyday Tee', 'tees', 'Midweight cotton jersey, pre-washed.', 14, 300, '#e9ebf0', 'Off white', SIZES, 20, false, ['https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1000&q=80', 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=1000&q=80']],
+  ['Boxy Tee', 'tees', 'Dropped shoulder, heavier 220 gsm jersey.', 18, 300, '#1c1c1f', 'Washed black', SIZES, 21, false, ['https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1000&q=80', 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=80']],
+  ['Straight Denim Jeans', 'jeans', '12 oz denim, straight leg.', 32, 150, '#3a5a9a', 'Mid wash', WAIST, 30, false, ['https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=1000&q=80', 'https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=1000&q=80']],
+  ['Wide-Leg Jeans', 'jeans', 'Relaxed wide leg in rigid denim.', 36, 150, '#202b44', 'Raw indigo', WAIST, 31, false, ['https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=1000&q=80', 'https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1000&q=80']],
+  ['Suede Trucker Jacket', 'jackets', 'Soft suede, snap front, relaxed through the shoulder.', 189, 40, '#8a5230', 'Tobacco', SIZES, 40, true, ['https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1000&q=80', 'https://images.unsplash.com/photo-1495105787522-5334e3ffa0ef?auto=format&fit=crop&w=1000&q=80']],
+  ['Wool Overshirt', 'jackets', 'Heavy wool blend overshirt, one chest pocket.', 74, 60, '#4b4f55', 'Slate', SIZES, 41, false, ['https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=80', 'https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=1000&q=80']],
+  ['Rib Beanie', 'accessories', 'Fine rib knit, one size.', 9, 200, '#1c1c1f', 'Black', ['One size'], 50, false, ['https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=1000&q=80']],
+  ['Canvas Tote', 'accessories', 'Heavy canvas tote, reinforced handles.', 11, 200, '#d8cfbf', 'Natural', ['One size'], 51, false, ['https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=80']],
+].map(([name, category, description, price, moq, colorHex, colorName, sizes, sortOrder, isFeatured, images]) => ({
+  name, slug: slugify(name), colors: (COLORS[name] ?? []).map(([n, hex]) => ({ name: n, hex })), category, description, tags: [category], images: Array.isArray(images) ? images : (images ? [images] : []), price, currency: 'USD', unit: 'piece', colorHex, colorName, sizes, sortOrder,
   moq, inStock: true, isActive: true, isFeatured: !!isFeatured, isDemo: true, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
 }));
 

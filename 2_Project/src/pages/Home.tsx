@@ -162,7 +162,12 @@ export default function Home() {
         <section className="section lookbook" id="lookbook" aria-labelledby="lb-h">
           <div className="lx-wrap"><div className="lx-head reveal"><p className="eyebrow light">Lookbook</p><h2 id="lb-h">The details</h2></div></div>
           <div className="lb-strip" tabIndex={0} aria-label="Lookbook images, scroll sideways">
-            {[['/media/editorial.jpg', 'Suede jacket, full look', 'Outerwear'], ['/media/still_2.2.jpg', 'Suede collar detail', 'Collar'], ['/media/still_4.6.jpg', 'Snap buttons being fastened', 'Fastening'], ['/media/still_6.8.jpg', 'Side profile in the suede jacket', 'Fit']].map(([src, alt, cap]) => (
+            {[
+              ['https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80', 'Editorial Campaign - Suede & Heavy Cotton', 'Outerwear'],
+              ['https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1000&q=80', 'Textile texture & collar details', 'Silhouette'],
+              ['https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=80', 'Bespoke tailoring in motion', 'Craftsmanship'],
+              ['https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1000&q=80', 'Studio lighting and profile fit', 'Fit'],
+            ].map(([src, alt, cap]) => (
               <figure key={src}><img src={src} alt={alt} loading="lazy" /><figcaption>{cap}</figcaption></figure>))}
           </div>
           <p className="lx-wrap fine light">Sample photography for the demo. Replace with DAWLX product photos before launch.</p>
