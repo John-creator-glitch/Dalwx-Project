@@ -33,7 +33,6 @@ export default function Login() {
         <label className="field"><span>Password</span><input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         {error && <p className="form-error" role="alert">{error}</p>}
         <button className="btn primary full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-        {import.meta.env.DEV && <p className="hint">Demo: admin@dawlx.test / ChangeMe123!</p>}
       </form>
     </main>
   );
